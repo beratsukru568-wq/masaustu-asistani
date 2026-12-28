@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beratsukru568-wq.github.io/masaustu-asistani/sitemap.xml
