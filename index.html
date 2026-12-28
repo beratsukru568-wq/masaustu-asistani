@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a35">
+  <meta name="description" content="Robot maskotlu yerel Windows masaüstü asistanını indirin.">
+  <title>Masaüstü Asistanı — Windows için</title>
+  <link rel="icon" href="assistant_icon.ico">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0c1228;
+      color: #f7f8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 75% 12%, rgba(86, 62, 208, .32), transparent 38rem),
+        radial-gradient(ellipse at 12% 80%, rgba(18, 163, 205, .18), transparent 34rem),
+        #0c1228;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .brand img { width: 42px; height: 42px; }
+    .tag {
+      color: #bdc5e0;
+      font-size: .9rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 8px 13px;
+    }
+
+    main {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 48px;
+      padding: 54px 0 70px;
+    }
+
+    .eyebrow {
+      color: #78e1ed;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: .14em;
+      font-size: .78rem;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 15px 0 18px;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+    }
+
+    .lead {
+      color: #c4cbe0;
+      max-width: 590px;
+      font-size: 1.12rem;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 30px 0 20px;
+    }
+
+    .download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 23px;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #ff465d, #ef3155 55%, #c83c9e);
+      color: white;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 10px 35px rgba(239,49,85,.28);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(239,49,85,.4);
+    }
+
+    .meta { color: #9da8c8; font-size: .9rem; }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .feature {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.07);
+      color: #dce1f2;
+      font-size: .88rem;
+    }
+
+    .mascot-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 410px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(235,240,251,.95));
+      box-shadow: 0 30px 90px rgba(0,0,0,.32);
+    }
+
+    .mascot-card::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,70,93,.13), rgba(44,162,220,.2));
+      filter: blur(7px);
+    }
+
+    .mascot-card img {
+      position: relative;
+      width: min(100%, 560px);
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .install {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: -6px;
+    }
+
+    .step {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(120,225,237,.15);
+      color: #78e1ed;
+      font-weight: 700;
+    }
+
+    h2 { font-size: 1.15rem; margin: 13px 0 8px; }
+    .step p, .note { color: #b7c0db; line-height: 1.55; margin: 0; }
+    code {
+      color: #e8d7ff;
+      background: rgba(255,255,255,.09);
+      border-radius: 6px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+
+    .note {
+      grid-column: 1 / -1;
+      padding: 15px 18px;
+      border-left: 3px solid #78e1ed;
+      background: rgba(120,225,237,.07);
+      border-radius: 0 12px 12px 0;
+      font-size: .92rem;
+    }
+
+    footer {
+      padding: 22px 0 30px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: #8995b5;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 780px) {
+      main { grid-template-columns: 1fr; gap: 30px; padding-top: 38px; }
+      .mascot-card { min-height: 280px; order: -1; }
+      .mascot-card img { width: min(100%, 460px); }
+      .install { grid-template-columns: 1fr; }
+      .tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assistant_icon.ico" alt="">
+        <span>Masaüstü Asistanı</span>
+      </div>
+      <span class="tag">Windows · Yerel yapay zeka</span>
+    </header>
+
+    <main>
+      <section>
+        <div class="eyebrow">Bilgisayarında, senin kontrolünde</div>
+        <h1>Günlük işlerinde sana eşlik eden asistan.</h1>
+        <p class="lead">
+          Robot maskotlu sohbet uygulaması. İsteklerini yerel yapay zeka ile
+          yorumlar; masaüstünde işlem yapmadan önce senden onay ister.
+        </p>
+        <div class="actions">
+          <a class="download" href="https://github.com/beratsukru568-wq/masaustu-asistani/releases/latest/download/MasaustuAsistani.exe">
+            Windows uygulamasını indir
+          </a>
+          <span class="meta">Windows 10/11 · 64-bit · yaklaşık 24,5 MB</span>
+        </div>
+        <div class="features">
+          <span class="feature">✓ Yerel Ollama modeli</span>
+          <span class="feature">✓ İşlem öncesi onay</span>
+          <span class="feature">✓ Python kurmadan çalışır</span>
+        </div>
+      </section>
+
+      <div class="mascot-card">
+        <img src="assistant_mascot.png" alt="Masaüstü Asistanı robot maskotu">
+      </div>
+
+      <section class="install" aria-label="Kurulum adımları">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h2>Ollama’yı kur</h2>
+          <p><a href="https://ollama.com/download" style="color:#78e1ed">ollama.com/download</a> adresinden Windows sürümünü indirip kur.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h2>Modeli indir</h2>
+          <p>PowerShell’i aç ve <code>ollama pull llava</code> komutunu çalıştır. Model yaklaşık 4,7 GB’tır.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h2>Uygulamayı başlat</h2>
+          <p>İndirdiğin <code>MasaustuAsistani.exe</code> dosyasına çift tıkla. İstenen masaüstü işlemlerini onaylayabilirsin.</p>
+        </article>
+        <p class="note">
+          Asistan Ollama’yı ve modeli içermez; bunlar ayrıca kurulur. Eski ekran
+          kartlarıyla uyumluluk için model CPU’da çalışabilir ve yanıtlar yavaş
+          gelebilir. Masaüstü işlemleri sınırlıdır ve onay ister.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      Yerel kullanım için hazırlanmıştır. İndirdiğin dosyayı yalnızca güvendiğin
+      kaynaklardan çalıştır.
+    </footer>
+  </div>
+</body>
+</html>
