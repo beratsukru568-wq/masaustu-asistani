@@ -1,6 +1,6 @@
-# Masaustu Asistani 1.0.0
+# B bot 1.0.1
 
-Windows 10/11 64-bit sohbet uygulamasi ve masaustu asistaninin ilk surumu.
+Windows 10/11 64-bit B bot sohbet uygulamasi.
 
 ## Gereksinimler
 
